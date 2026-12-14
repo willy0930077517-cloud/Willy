@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101a">
+<title>ASTRA｜星命研究所</title>
+<style>
+:root{--bg:#10101a;--panel:#191927;--panel2:#202033;--gold:#d8bd83;--gold2:#f0dfb8;--muted:#aaa8b8;--line:#343246;--white:#f5f1e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34304a 0%,#171624 42%,#10101a 75%);color:var(--white);font-family:Inter,"Noto Sans TC","PingFang TC",sans-serif;min-height:100vh}
+header{padding:25px 6vw 18px;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center}
+.brand{letter-spacing:.22em;color:var(--gold2);font-size:19px;font-weight:600}.brand small{display:block;font-size:9px;letter-spacing:.34em;color:var(--muted);margin-top:6px}
+nav{display:flex;gap:20px;font-size:12px;color:var(--muted)}nav a{color:inherit;text-decoration:none}
+.hero{text-align:center;padding:70px 20px 48px}.eyebrow{color:var(--gold);letter-spacing:.3em;font-size:10px}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,8vw,76px);font-weight:400;letter-spacing:.08em;margin:18px 0 12px}.hero p{color:var(--muted);font-size:14px;line-height:1.9;margin:0 auto;max-width:560px}
+.orbit{font-size:30px;color:var(--gold);margin-bottom:12px;opacity:.85}
+.wrap{max-width:1060px;margin:auto;padding:0 22px 70px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.tab{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:19px 12px;color:var(--muted);cursor:pointer;text-align:center;transition:.2s}
+.tab.active{border-color:var(--gold);background:#d8bd8312;color:var(--gold2)}.tab strong{display:block;font-size:16px;font-weight:500;margin-bottom:6px}.tab span{font-size:11px}
+.card{background:linear-gradient(145deg,#1e1d2d,#171725);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 20px 60px #0003}
+.section-title{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:0 0 8px;color:var(--gold2)}.sub{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d8d4df}input,select{width:100%;background:#11111c;border:1px solid #39374b;border-radius:9px;padding:13px 14px;color:var(--white);font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold)}input::placeholder{color:#777487}
+button.primary{margin-top:24px;width:100%;padding:15px;border:0;border-radius:9px;background:linear-gradient(100deg,#b99b65,#e1c994);color:#17131a;font-weight:700;letter-spacing:.12em;cursor:pointer;font-size:13px}button.primary:hover{filter:brightness(1.08)}
+.result{display:none;margin-top:22px}.result.show{display:block}.result-head{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}.result-head h2{font-family:Georgia,serif;font-size:30px;font-weight:400;color:var(--gold2);margin:0 0 8px}.result-head p{color:var(--muted);font-size:12px;margin:0;line-height:1.8}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.insight{background:#ffffff07;border:1px solid #ffffff12;border-radius:12px;padding:17px}.insight h3{font-size:13px;color:var(--gold);font-weight:500;margin:0 0 9px}.insight p{font-size:13px;color:#d5d1dc;line-height:1.9;margin:0}
+.notice{margin-top:16px;padding:14px 16px;border-left:2px solid var(--gold);background:#d8bd830b;color:#bdb8c8;font-size:11px;line-height:1.8}
+.tarot-card{font-family:Georgia,serif;font-size:25px;color:var(--gold2);text-align:center;border:1px solid #8c744d;border-radius:12px;padding:22px;background:linear-gradient(160deg,#28243a,#151522);margin-bottom:12px}
+footer{text-align:center;color:#777487;font-size:10px;letter-spacing:.08em;padding:25px;border-top:1px solid #ffffff12}
+@media(max-width:650px){header{padding:20px}nav{gap:10px;font-size:10px}.hero{padding:52px 18px 35px}.grid,.result-grid{grid-template-columns:1fr}.tabs{gap:7px}.tab{padding:15px 6px}.tab strong{font-size:14px}.tab span{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ASTRA <small>THE HOUSE OF DESTINY</small></div><nav><a href="#reading">開始探索</a><a href="#about">關於本站</a></nav></header>
+<section class="hero"><div class="orbit">✧　☾　✧</div><div class="eyebrow">ASTROLOGY · METAPHYSICS · TAROT</div><h1>ASTRA</h1><p>在星辰、時間與象徵之間，讀懂自己的可能性。<br>一場關於自我、關係與未來方向的探索。</p></section>
+<main class="wrap" id="reading">
+<div class="tabs">
+<button class="tab active" data-tab="bazi"><strong>八字命理</strong><span>命盤・五行・流年</span></button>
+<button class="tab" data-tab="zodiac"><strong>星座解析</strong><span>性格・關係・運勢</span></button>
+<button class="tab" data-tab="tarot"><strong>塔羅占卜</strong><span>抽牌・指引・提醒</span></button>
+</div>
+<section class="card">
+<div id="bazi" class="panel">
+<h2 class="section-title">八字命理</h2><p class="sub">填寫出生日期與時間，生成一份初步命理探索。此版本先修復互動流程，完整四柱排盤仍需專業曆法引擎。</p>
+<div class="grid">
+<div class="field"><label>出生日期</label><input id="birth" type="date"></div>
+<div class="field"><label>出生時間</label><input id="birthtime" type="time"></div>
+<div class="field"><label>出生地</label><input id="birthplace" placeholder="例如：台灣台中市"></div>
+<div class="field"><label>性別（選填）</label><select id="gender"><option value="">不提供</option><option>女</option><option>男</option><option>其他／不透露</option></select></div>
+</div><button class="primary" id="baziBtn" type="button">生成八字探索報告</button>
+</div>
+<div id="zodiac" class="panel" hidden>
+<h2 class="section-title">星座解析</h2><p class="sub">從太陽星座開始認識自己的核心特質。月亮與上升星座需要更完整的星盤計算。</p>
+<div class="grid">
+<div class="field"><label>出生日期</label><input id="zdate" type="date"></div>
+<div class="field"><label>出生時間（選填）</label><input id="ztime" type="time"></div>
+<div class="field full"><label>出生地（選填，用於完整星盤）</label><input id="zplace" placeholder="例如：台灣新竹市"></div>
+</div><button class="primary" id="zodiacBtn" type="button">生成星座解析報告</button>
+</div>
+<div id="tarot" class="panel" hidden>
+<h2 class="section-title">塔羅占卜</h2><p class="sub">先把注意力放在你想釐清的問題上，再選擇占卜主題。每次抽牌都會隨機生成牌面。</p>
+<div class="grid">
+<div class="field"><label>占卜主題</label><select id="topic"><option>近期整體運勢</option><option>愛情與感情</option><option>事業與工作</option><option>學業與考試</option><option>金錢與財務</option><option>人際關係</option></select></div>
+<div class="field"><label>牌陣</label><select id="spread"><option value="1">單張指引（1 張）</option><option value="3">三張牌陣（過去・現在・未來）</option></select></div>
+<div class="field full"><label>想詢問的問題（選填）</label><input id="question" placeholder="例如：我該如何面對目前的感情關係？"></div>
+</div><button class="primary" id="tarotBtn" type="button">開始抽牌</button>
+</div>
+<div id="status" class="notice" role="status" aria-live="polite" hidden></div><div id="result" class="result" aria-live="polite"></div>
+</section>
+<section id="about" style="text-align:center;padding:35px 10px 0"><div class="eyebrow">A MOMENT FOR YOURSELF</div><p style="color:var(--muted);font-size:12px;line-height:2">ASTRA 將傳統命理與象徵系統轉化為自我理解的參考工具。<br>命運不是判決書，理解自己才能做出更清醒的選擇。</p></section>
+</main>
+<footer>ASTRA © 2026 · FOR REFLECTION, NOT CERTAINTY</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.panel').forEach(p=>p.hidden=true);$(btn.dataset.tab).hidden=false;$('result').classList.remove('show');
+}));
+function show(title,desc,items,notice=''){
+ $('result').innerHTML=`<div class="result-head"><h2>${title}</h2><p>${desc}</p></div><div class="result-grid">${items.map(x=>`<article class="insight"><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join('')}</div>${notice?`<div class="notice">${notice}</div>`:''}`;
+ $('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const signs=[['摩羯座','重視目標、責任與長期累積。你擅長把大事拆成可執行的步驟，但也可能對自己太嚴格。'],['水瓶座','獨立、有想法，喜歡用自己的方式理解世界。需要留意過度抽離情緒，讓身邊的人難以靠近。'],['雙魚座','感受力豐富、富有想像力，也容易接收他人的情緒。練習界線感，避免把別人的責任扛到自己身上。'],['牡羊座','行動直接、勇於開創，遇到挑戰通常先做再調整。留意急於求成，重要決定先留一點緩衝。'],['金牛座','重視穩定、品質與安全感，做事有耐心。需要注意固守熟悉模式，偶爾也要允許自己改變。'],['雙子座','好奇心強、反應靈活，擅長交流與吸收資訊。避免同時開太多任務，讓注意力被切得太碎。'],['巨蟹座','重視情感連結與歸屬感，照顧他人的能力很強。要記得自己的需求也值得被照顧。'],['獅子座','有創造力與表現慾，渴望把熱情轉化成成果。留意過度在意評價，真正的自信來自持續行動。'],['處女座','觀察細膩、重視細節，擅長整理與改善。小心完美主義讓你遲遲不肯交出成果。'],['天秤座','重視公平、美感與關係平衡，善於協調。做選擇時別只顧所有人滿意，也要聽見自己的答案。'],['天蠍座','洞察力強、情感深刻，對重要的人事物投入度高。練習直接表達，而不是把所有感受都藏起來。'],['射手座','樂觀、喜歡探索，渴望自由與成長。留意熱情來得快去得也快，替想做的事安排可持續的節奏。']];
+function getSign(m,d){let x=[[1,20],[2,19],[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22]];let s;if((m===12&&d>=22)||(m===1&&d<=19))s=9;else if((m===1&&d>=20)||(m===2&&d<=18))s=10;else if((m===2&&d>=19)||(m===3&&d<=20))s=11;else if((m===3&&d>=21)||(m===4&&d<=19))s=0;else if((m===4&&d>=20)||(m===5&&d<=20))s=1;else if((m===5&&d>=21)||(m===6&&d<=20))s=2;else if((m===6&&d>=21)||(m===7&&d<=22))s=3;else if((m===7&&d>=23)||(m===8&&d<=22))s=4;else if((m===8&&d>=23)||(m===9&&d<=22))s=5;else if((m===9&&d>=23)||(m===10&&d<=22))s=6;else if((m===10&&d>=23)||(m===11&&d<=21))s=7;else s=8;return signs[s]}
+function makeZodiac(){let v=$('zdate').value;if(!v){$('status').textContent='請先選擇出生日期，才能生成八字探索報告。';$('status').hidden=false;$('birth').focus();return}let [y,m,d]=v.split('-').map(Number),s=getSign(m,d);
+show(`${s[0]}｜個人星座解析`,`出生日期：${v}。以下以西洋占星的太陽星座作為基礎解讀。`,[['核心性格',s[1]],['愛情關係','你在關係中需要被理解，也需要保有真實的自己。適合透過坦誠溝通建立安全感，不要只靠猜測確認對方心意。'],['事業與學業','把擅長的特質轉化成可展示的成果。設定短期目標、定期檢視進度，比等待完美時機更有效。'],['財務提醒','先建立固定儲蓄與支出紀錄，再安排非必要消費。避免因情緒、比較或一時衝動做決定。'],['近期行動建議','選一件拖延已久的小事，在本週完成第一步。持續的小行動，比一次性的熱血更可靠。'],['需要注意','太陽星座只代表星盤的一部分；月亮、上升及行星相位需依出生時間與地點計算，本頁不會假裝已完成完整星盤。']], '星座解讀屬於象徵性參考，請依照實際處境與自己的判斷做決定。')}
+function makeBazi(){let v=$('birth').value,t=$('birthtime').value;if(!v){$('status').textContent='請先選擇出生日期，才能生成八字探索報告。';$('status').hidden=false;$('birth').focus();return}let [y,m,d]=v.split('-').map(Number);let h=t?Number(t.split(':')[0]):null;let animals=['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];let animal=animals[((y-4)%12+12)%12];let elements=['木','火','土','金','水'];let elem=elements[((y-4)%10)%5];let hour=h===null?'未提供':h<1||h>=23?'子時':h<3?'丑時':h<5?'寅時':h<7?'卯時':h<9?'辰時':h<11?'巳時':h<13?'午時':h<15?'未時':h<17?'申時':h<19?'酉時':h<21?'戌時':'亥時';
+show('八字命理｜初步探索',`出生日期：${v}　出生時間：${t||'未提供'}　生肖：${animal}`,[['命理資料','以出生年份作為初步文化性參考，年份生肖為「'+animal+'」。年份的簡化五行標記為「'+elem+'」，僅供文化性參考，並非完整八字命盤。'],['五行觀察','完整五行需要年、月、日、時四柱的天干地支與藏干分析，不能只用生肖或出生年份判定旺衰。'],['性格探索','回想自己在壓力下最常使用的方式：主動推進、分析觀察、尋求支持，或先暫時抽離。這些行為線索比單一標籤更能幫助你認識自己。'],['事業與學業','把長期目標拆成每週可完成的任務，並累積作品、紀錄或可驗證的成果。選擇能兼顧能力、興趣與現實條件的方向。'],['感情與人際','關係品質取決於溝通、尊重與界線。避免只憑命理標籤判斷一個人是否適合自己。'],['財運與生活提醒','建立預算、緊急預備金與消費紀錄。不要因為「流年」或「開運」說法借貸、投機或購買高價商品。'],['出生時辰',`依你填寫的時間，時辰區間初步落在「${hour}」。若出生時間不確定，時柱可能不同。`]],'重要：此頁目前是互動展示版，尚未接入專業萬年曆與完整四柱排盤引擎，因此不提供日主、十神、大運或精確流年結論。若要正式上線，必須加入節氣換月、時區與真太陽時等校正。')}
+const deck=[['愚者','正位','新的旅程、自由與可能性。你可以嘗試新方向，但要先看清基本風險。','不要把勇敢誤認為毫無準備。'],['魔術師','正位','你手上已有可運用的資源。現在適合主動溝通、整合能力並採取第一步。','避免只停留在計畫，記得把想法落實。'],['女祭司','正位','暫時放慢腳步，觀察尚未明朗的訊息。直覺值得聆聽，但也要核對事實。','不要因為資訊不足就急著下結論。'],['皇后','正位','關係、創造力與滋養正在成為焦點。照顧自己，也讓好的事物有時間成長。','留意過度付出與忽略自身需求。'],['皇帝','正位','建立規則、界線與穩定架構，有助於處理眼前的問題。','避免控制過度，保留彈性。'],['戀人','正位','重要關係或價值選擇浮現。回到自己真正重視的事，再做決定。','不要只為了避免衝突而迎合。'],['戰車','正位','方向感與執行力是關鍵。把分散的注意力集中在最重要的目標。','留意急躁與過度消耗。'],['隱者','正位','適合沉澱、研究與重新整理方向。答案可能來自安靜的自我對話。','不要把獨處變成完全切斷支持。'],['命運之輪','正位','環境正在變動，新的機會可能出現。保持彈性，做好能掌握的準備。','不要把偶然當成必然保證。'],['力量','正位','溫和而持續的力量比硬碰硬更有效。用耐心面對難題。','不要壓抑情緒，也不要被情緒牽著走。'],['星星','正位','重新建立希望與信任，適合修復、學習與長期規劃。','期待需要搭配實際行動。'],['月亮','逆位','混亂或不安逐漸有機會被看清。整理資訊，分辨事實與想像。','避免在焦慮時做重大決定。']];
+function makeTarot(){let n=Number($('spread').value),topic=$('topic').value,q=$('question').value;let chosen=[...deck].sort(()=>Math.random()-.5).slice(0,n);let positions=n===1?['當下指引']:['過去','現在','未來'];let items=chosen.map((c,i)=>[`${positions[i]}｜${c[0]}（${c[1]}）`,`${c[2]} 注意事項：${c[3]}`]);items.push(['主題解析',`本次占卜主題為「${topic}」。${q?'你提出的問題是：「'+q+'」。':''}請把牌面當作整理思緒的提示，思考目前有哪些選項、各自的代價，以及你能採取的下一步。`],['具體行動','寫下目前最在意的一件事，列出已知事實、尚未確認的猜測，以及一個可以在 48 小時內完成的小行動。'],['需要注意','塔羅牌不會保證事件發生，也不能代替當事人的意願。涉及健康、安全、法律或金錢時，請以可靠資訊與專業意見為準。']);
+show('塔羅占卜｜你的牌面',`占卜主題：${topic}　｜　${n===1?'單張指引':'三張牌陣'}`,items,'牌卡為隨機抽取，解讀是象徵性反思工具，不是預言或確定結果。')}
+
+// 穩定的按鈕綁定：避免依賴部分瀏覽器不支援的 inline onclick 行為。
+function bindAction(id, action, label) {
+  const button = $(id);
+  if (!button) return;
+  button.addEventListener('click', () => {
+    try {
+      $('status').hidden = true;
+      action();
+    } catch (err) {
+      console.error(label + '執行失敗：', err);
+      $('status').textContent = label + '暫時無法生成。請確認欄位後重新操作；若仍無反應，請改用 Safari 或 Chrome 開啟 index.html，不要使用檔案快速預覽。';
+      $('status').hidden = false;
+    }
+  });
+}
+bindAction('baziBtn', makeBazi, '八字報告');
+bindAction('zodiacBtn', makeZodiac, '星座報告');
+bindAction('tarotBtn', makeTarot, '塔羅占卜');
+
+// 日期欄位使用原生 date input；清楚提示必要資料。
+$('birth').addEventListener('change', () => {
+  $('status').hidden = true;
+});
+
+</script>
+</body></html>
